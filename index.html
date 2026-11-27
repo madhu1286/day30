@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10111b"><title>DAY30 — Personal Productivity Tracker</title>
+<meta name="description" content="DAY30 is a free 30-day habit and task tracker. Build daily consistency with streaks, analytics and cloud sync.">
+<meta property="og:title" content="DAY30 — Personal Productivity Tracker"><meta property="og:description" content="Track habits and tasks for 30 days. Build consistency, one checked box at a time."><meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">30</div><div><b>DAY30</b><small>BUILD YOUR BEST SELF</small></div></div>
+  <div class="side-label">WORKSPACE</div>
+  <button class="nav active" data-view="overview">▦ <span>Overview</span></button>
+  <button class="nav" data-view="tracker">▤ <span>Daily tracker</span></button>
+  <button class="nav" data-view="analytics">⌁ <span>Analytics</span></button>
+  <div class="side-bottom"><div class="mini-card"><span class="live-dot"></span><b>Your 30-day challenge</b><p>Small steps. Every single day.</p><div class="mini-progress"><i id="sideProgress"></i></div><small id="sidePercent">0% completed</small></div><div class="side-foot">Made for consistency ✦</div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow" id="todayLabel">YOUR PERSONAL SPACE</div><h1 id="pageTitle">Overview</h1></div><div class="top-actions"><button class="icon-btn" id="exportBtn" title="Export backup">⇩</button><button class="avatar" id="accountBtn" title="Sign in">J</button></div></header>
+<section id="overviewView" class="view">
+  <div class="welcome"><div><div class="eyebrow">YOUR NEXT 30 DAYS START NOW</div><h2>Show up for yourself.<br><span>Every day counts.</span></h2><p>Consistency beats intensity. Keep your promises to yourself.</p></div><div class="welcome-art"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit-core">30<span>DAYS</span></div></div></div>
+  <div class="stats-grid">
+    <article class="stat"><div class="stat-top"><span>Overall progress</span><span class="stat-icon purple">◉</span></div><strong id="overallPct">0%</strong><div class="bar"><i id="overallBar"></i></div><small id="overallSub">Let's get started</small></article>
+    <article class="stat"><div class="stat-top"><span>Tasks completed</span><span class="stat-icon green">✓</span></div><strong id="doneCount">0</strong><small id="taskSub">Across your challenge</small></article>
+    <article class="stat"><div class="stat-top"><span>Current streak</span><span class="stat-icon orange">♨</span></div><strong id="streakCount">0 <em>days</em></strong><small>Consecutive productive days</small></article>
+    <article class="stat"><div class="stat-top"><span>Today's focus score</span><span class="stat-icon blue">✧</span></div><strong id="focusScore">0<em>/100</em></strong><small>Based on today's completion</small></article>
+  </div>
+  <div class="section-head"><div><div class="eyebrow">STAY ON TRACK</div><h3>Today's priorities</h3></div><button class="text-btn" data-goto="tracker">View all tasks →</button></div>
+  <div class="content-grid"><article class="panel today-panel"><div class="panel-head"><div><b id="todayDate">Today</b><p>Your daily commitments</p></div><span class="pill" id="todayPill">0 / 0 done</span></div><div id="todayTasks" class="task-list"></div><button class="add-inline" data-goto="tracker">＋ Manage your tasks</button></article>
+  <article class="panel quote-panel"><div class="quote-mark">“</div><div class="eyebrow">A REMINDER</div><h3>Don't break the chain.</h3><p>You don't need to be perfect. You just need to keep showing up. One checked box at a time.</p><div class="quote-foot">YOUR FUTURE SELF IS WATCHING <span>✦</span></div></article></div>
+  <div class="section-head"><div><div class="eyebrow">YOUR JOURNEY</div><h3>30-day consistency</h3></div></div><article class="panel"><div class="heatmap" id="heatmap"></div><div class="heat-legend"><span>Less</span><i></i><i></i><i></i><i></i><span>More</span></div></article>
+</section>
+<section id="trackerView" class="view hidden">
+ <div class="tracker-intro"><div><div class="eyebrow">YOUR DAILY COMMITMENTS</div><h2>Make today count.</h2><p>Add the habits and tasks you want to complete consistently.</p></div><button class="primary" id="addTaskBtn">＋ Add a task</button></div>
+ <div class="tracker-layout"><article class="panel calendar-panel"><div class="panel-head"><div><b>30-day challenge</b><p>Choose a day to view or update progress</p></div><span class="pill" id="challengeRange">30 DAYS</span></div><div class="day-grid" id="dayGrid"></div><div class="calendar-legend"><span><i class="legend-done"></i> Completed day</span><span><i class="legend-today"></i> Today</span><span><i class="legend-empty"></i> Upcoming</span></div></article>
+ <article class="panel day-panel"><div class="panel-head"><div><div class="eyebrow" id="selectedDayLabel">DAY 1</div><b id="selectedDate">Daily checklist</b><p id="selectedSub">Check off what you complete.</p></div><span class="pill" id="dayCount">0 / 0</span></div><div class="day-progress"><div class="bar"><i id="dayBar"></i></div></div><div id="checklist" class="task-list"></div><div class="empty-state hidden" id="emptyTasks">No tasks yet. Add your first commitment.</div><button class="add-inline" id="addTaskInline">＋ Add a new task</button></article></div>
+</section>
+<section id="analyticsView" class="view hidden">
+ <div class="tracker-intro"><div><div class="eyebrow">MEASURE YOUR CONSISTENCY</div><h2>Progress, not perfection.</h2><p>Your challenge performance at a glance.</p></div></div>
+ <div class="stats-grid analytics-stats"><article class="stat"><div class="stat-top"><span>Completion rate</span><span class="stat-icon purple">◉</span></div><strong id="aRate">0%</strong><small>Of all planned task check-ins</small></article><article class="stat"><div class="stat-top"><span>Best day</span><span class="stat-icon green">★</span></div><strong id="aBest">—</strong><small>Highest completion rate</small></article><article class="stat"><div class="stat-top"><span>Active days</span><span class="stat-icon orange">◷</span></div><strong id="aActive">0</strong><small>Days with at least one task done</small></article><article class="stat"><div class="stat-top"><span>Remaining</span><span class="stat-icon blue">⌛</span></div><strong id="aRemaining">30</strong><small>Days left in your challenge</small></article></div>
+ <article class="panel chart-panel"><div class="panel-head"><div><b>Daily completion</b><p>Tasks completed each day</p></div><span class="pill">30 DAYS</span></div><div id="chart" class="chart"></div></article>
+ <article class="panel"><div class="panel-head"><div><b>Task performance</b><p>See which commitments you're keeping</p></div></div><div id="taskPerformance" class="performance-list"></div></article>
+</section>
+<footer>DAY30 <span>·</span> <span id="syncStatus" style="margin:0">Your progress is saved automatically on this device.</span></footer>
+</main>
+</div>
+<div class="modal-backdrop hidden" id="taskModal"><form class="modal" id="taskForm"><button type="button" class="modal-close" id="closeModal">×</button><div class="eyebrow">BUILD YOUR ROUTINE</div><h2 id="modalTitle">Add a task</h2><label for="taskName">Task name</label><input id="taskName" maxlength="70" placeholder="e.g. Study DSA for 1 hour" required><label for="taskCategory">Category</label><select id="taskCategory"><option>Learning</option><option>Health</option><option>Work</option><option>Personal</option><option>Other</option></select><div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit">Save task</button></div></form></div>
+<div class="modal-backdrop hidden" id="authModal"><form class="modal" id="authForm"><button type="button" class="modal-close" id="closeAuth">×</button><div class="eyebrow">CLOUD SYNC</div><h2>Sign in to DAY30</h2><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required><label for="authPassword">Password (min 6 characters)</label><input id="authPassword" type="password" autocomplete="current-password" required><p id="authMsg" style="font-size:11px;color:#ffb4b4;min-height:14px;margin:12px 0 0"></p><div class="modal-actions" style="justify-content:space-between"><button type="button" class="secondary" id="signUpBtn">Create account</button><button class="primary" type="submit">Sign in</button></div><div class="modal-actions" style="margin-top:10px"><button type="button" class="secondary" id="googleBtn" style="width:100%">Continue with Google</button></div></form></div>
+<div class="toast" id="toast"></div><input type="file" id="importFile" accept="application/json" hidden>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body></html>
